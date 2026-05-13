@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reseñas — Nahia Nails Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8cc85;
+      --dark: #030303;
+      --dark-2: #0a0a0a;
+      --dark-3: #111111;
+      --white: #f7f4ef;
+      --gray: #9a9690;
+      --gray-light: #c8c5c0;
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--white); font-family: var(--sans); overflow-x: hidden; cursor: none; }
+
+    .cursor { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; position: fixed; top: -100px; left: -100px; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── NAV ─── */
+    nav { width: 100%; position: fixed; top: 0; left: 0; z-index: 9000; padding: 28px 7%; display: flex; justify-content: space-between; align-items: center; transition: all 0.5s ease; }
+    nav.scrolled { background: rgba(3,3,3,0.92); backdrop-filter: blur(18px); padding: 18px 7%; border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .logo { font-family: var(--serif); font-size: 28px; letter-spacing: 5px; font-weight: 400; color: var(--white); text-decoration: none; }
+    .logo em { font-style: normal; color: var(--gold); }
+    nav ul { display: flex; gap: 44px; list-style: none; }
+    nav a { text-decoration: none; color: var(--gray-light); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; font-weight: 400; }
+    nav a:hover, nav a.active { color: var(--gold); }
+    .nav-cta { border: 1px solid var(--gold) !important; color: var(--gold) !important; padding: 10px 22px !important; }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--dark) !important; }
+
+    .eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+    .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+    .eyebrow span { font-size: 10px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+
+    /* ─── HEADER ─── */
+    .page-header {
+      padding: 180px 7% 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .page-header h1 {
+      font-family: var(--serif);
+      font-size: clamp(56px, 5.8vw, 88px);
+      font-weight: 400; line-height: 0.93;
+    }
+    .page-header h1 em { font-style: italic; color: var(--gold-light); }
+
+    .header-right { max-width: 320px; }
+    .header-right p { color: var(--gray); font-size: 14px; line-height: 1.9; font-weight: 300; }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      padding: 50px 7%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--dark-2);
+    }
+
+    .stat-block {
+      padding: 36px 32px;
+      background: var(--dark-3);
+      border-top: 2px solid transparent;
+      transition: border-color 0.3s;
+      text-align: center;
+    }
+    .stat-block:hover { border-color: var(--gold); }
+
+    .stat-num {
+      font-family: var(--serif); font-size: 52px; font-weight: 400;
+      color: var(--white); line-height: 1; margin-bottom: 8px;
+    }
+    .stat-num em { font-style: normal; color: var(--gold); }
+    .stat-label { font-size: 10px; letter-spacing: 3px; color: var(--gray); text-transform: uppercase; }
+
+    /* ─── RESEÑAS GRID ─── */
+    .resenas-wrap { padding: 100px 7% 140px; background: var(--dark); }
+
+    .resenas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .resena-card {
+      background: var(--dark-3);
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      border-top: 2px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .resena-card:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.025);
+    }
+
+    /* Foto + nombre */
+    .resena-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .author-photo {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .author-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Placeholder foto */
+    .author-photo-placeholder {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: var(--dark-2);
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .author-photo-placeholder span {
+      font-family: var(--serif); font-size: 20px; font-style: italic;
+      color: rgba(201,168,76,0.4);
+    }
+
+    .author-info {}
+    .author-name { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 3px; }
+    .author-service { font-size: 11px; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; }
+
+    /* Estrellas */
+    .stars {
+      display: flex; gap: 3px; margin-bottom: 20px;
+    }
+    .stars span { color: var(--gold); font-size: 13px; }
+
+    /* Texto */
+    .resena-text {
+      font-size: 14px; color: var(--gray-light); line-height: 1.9;
+      font-weight: 300; font-style: italic; flex: 1;
+    }
+
+    .resena-text::before { content: '"'; font-family: var(--serif); font-size: 48px; color: rgba(201,168,76,0.15); line-height: 0; vertical-align: -18px; margin-right: 4px; }
+
+    /* Fecha */
+    .resena-fecha {
+      margin-top: 24px;
+      font-size: 10px; letter-spacing: 2px; color: var(--gray);
+      text-transform: uppercase;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Card grande destacada */
+    .resena-card.large {
+      grid-column: span 2;
+      background: rgba(201,168,76,0.03);
+      border-top-color: var(--gold);
+    }
+
+    .resena-card.large .resena-text {
+      font-size: 16px;
+    }
+
+    /* ─── QUOTE CENTRAL ─── */
+    .quote-divider {
+      padding: 120px 12%;
+      text-align: center;
+      background: var(--dark-2);
+      position: relative;
+    }
+    .quote-divider::before, .quote-divider::after {
+      content: ''; position: absolute;
+      width: 400px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      left: 50%; transform: translateX(-50%);
+    }
+    .quote-divider::before { top: 0; }
+    .quote-divider::after { bottom: 0; }
+
+    .quote-text {
+      font-family: var(--serif); font-size: clamp(32px, 3.8vw, 56px);
+      font-weight: 300; font-style: italic; line-height: 1.2;
+      max-width: 860px; margin: 0 auto 24px; color: var(--white);
+    }
+    .quote-attr { font-size: 10px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; }
+
+    /* ─── CTA ─── */
+    .cta-section { background: var(--dark-3); text-align: center; padding: 140px 7%; position: relative; }
+    .cta-section::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 400px; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+    .cta-section h2 { font-family: var(--serif); font-size: clamp(40px, 4.2vw, 66px); font-weight: 400; margin-bottom: 20px; line-height: 1.05; }
+    .cta-section p { color: var(--gray); font-size: 14px; line-height: 1.9; max-width: 440px; margin: 0 auto 44px; font-weight: 300; }
+    .buttons { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--dark); padding: 16px 36px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; font-weight: 500; transition: all 0.35s ease; font-family: var(--sans); }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--white); padding: 16px 36px; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; font-weight: 400; border: 1px solid rgba(255,255,255,0.2); transition: all 0.35s ease; font-family: var(--sans); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── FOOTER ─── */
+    footer { padding: 56px 7%; border-top: 1px solid rgba(255,255,255,0.05); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; }
+    .footer-logo { font-family: var(--serif); font-size: 24px; letter-spacing: 4px; color: var(--white); font-weight: 400; }
+    .footer-logo em { font-style: normal; color: var(--gold); }
+    footer p.copy { color: var(--gray); font-size: 12px; }
+    .socials { display: flex; gap: 28px; }
+    .socials a { color: var(--gray); text-decoration: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; }
+    .socials a:hover { color: var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width: 1100px) {
+      .resenas-grid { grid-template-columns: 1fr 1fr; }
+      .resena-card.large { grid-column: span 2; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(max-width: 768px) {
+      nav ul { display: none; }
+      .resenas-grid { grid-template-columns: 1fr; }
+      .resena-card.large { grid-column: span 1; }
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+      .page-header { flex-direction: column; }
+      .buttons { flex-direction: column; align-items: center; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+
+  <!-- ─── NAV ─── -->
+  <nav id="mainNav">
+    <a href="index.html" class="logo">NAHIA <em>·</em> NAILS</a>
+    <ul>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="galeria.html">Galería</a></li>
+      <li><a href="academia.html">Academia</a></li>
+      <li><a href="resenas.html" class="active">Reseñas</a></li>
+      <li><a href="index.html#contact" class="nav-cta">Reservar</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HEADER ─── -->
+  <div class="page-header">
+    <div>
+      <div class="eyebrow reveal"><span>Reseñas</span></div>
+      <h1 class="reveal reveal-delay-1">
+        Lo que dicen<br>nuestras <em>clientas.</em>
+      </h1>
+    </div>
+    <div class="header-right reveal reveal-delay-2">
+      <p>Cada reseña refleja una experiencia real. La satisfacción de nuestras clientas es el mejor indicador de nuestro estándar.</p>
+    </div>
+  </div>
+
+  <!-- ─── STATS ─── -->
+  <div class="stats-bar">
+    <div class="stat-block reveal">
+      <div class="stat-num">5.0<em>★</em></div>
+      <div class="stat-label">Valoración promedio</div>
+    </div>
+    <div class="stat-block reveal reveal-delay-1">
+      <div class="stat-num">500<em>+</em></div>
+      <div class="stat-label">Clientas atendidas</div>
+    </div>
+    <div class="stat-block reveal reveal-delay-2">
+      <div class="stat-num">98<em>%</em></div>
+      <div class="stat-label">Recomendarían Nahia</div>
+    </div>
+    <div class="stat-block reveal reveal-delay-3">
+      <div class="stat-num">100<em>%</em></div>
+      <div class="stat-label">Vuelven a reservar</div>
+    </div>
+  </div>
+
+  <!-- ─── RESEÑAS ─── -->
+  <div class="resenas-wrap">
+    <div class="resenas-grid">
+
+      <!-- DESTACADA -->
+      <div class="resena-card large reveal">
+        <div class="resena-author">
+          <div class="author-photo-placeholder"><span>A</span></div>
+          <div class="author-info">
+            <div class="author-name">Clienta Nahia</div>
+            <div class="author-service">Rubber Base · Cat Eye</div>
+          </div>
+        </div>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="resena-text">
+          La precisión y el acabado son completamente diferentes a cualquier otro salón que haya visitado. Todo el proceso se siente elegante y profesional desde el primer momento. La atención al detalle en la cutícula es algo que nunca había experimentado antes. Definitivamente es otro nivel.
+        </p>
+        <div class="resena-fecha">Lima, Perú · 2026</div>
+      </div>
+
+      <div class="resena-card reveal reveal-delay-1">
+        <div class="resena-author">
+          <div class="author-photo-placeholder"><span>B</span></div>
+          <div class="author-info">
+            <div class="author-name">Clienta Nahia</div>
+            <div class="author-service">Manicura Rusa</div>
+          </div>
+        </div>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="resena-text">
+          Desde que probé la técnica rusa aquí, no he vuelto a otro lugar. El nivel de detalle es increíble y los resultados duran semanas perfectos.
+        </p>
+        <div class="resena-fecha">Lima, Perú · 2026</div>
+      </div>
+
+      <div class="resena-card reveal reveal-delay-1">
+        <div class="resena-author">
+          <div class="author-photo-placeholder"><span>C</span></div>
+          <div class="author-info">
+            <div class="author-name">Clienta Nahia</div>
+            <div class="author-service">Pedicura Rusa</div>
+          </div>
+        </div>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="resena-text">
+          El ambiente, la atención y el resultado hacen que realmente se sienta como una experiencia premium. Vale completamente cada centavo.
+        </p>
+        <div class="resena-fecha">Lima, Perú · 2026</div>
+      </div>
+
+      <div class="resena-card reveal reveal-delay-2">
+        <div class="resena-author">
+          <div class="author-photo-placeholder"><span>D</span></div>
+          <div class="author-info">
+            <div class="author-name">Clienta Nahia</div>
+            <div class="author-service">Diseño Premium</div>
+          </div>
+        </div>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="resena-text">
+          Me hicieron exactamente el diseño que quería. La técnica es impecable y la duración es mucho mejor que en cualquier otro lugar. Ya agendé mi próxima cita.
+        </p>
+        <div class="resena-fecha">Lima, Perú · 2026</div>
+      </div>
+
+      <div class="resena-card reveal reveal-delay-2">
+        <div class="resena-author">
+          <div class="author-photo-placeholder"><span>E</span></div>
+          <div class="author-info">
+            <div class="author-name">Clienta Nahia</div>
+            <div class="author-service">Rubber Base · French</div>
+          </div>
+        </div>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="resena-text">
+          Nunca pensé que una manicura podría durarme tanto. Tres semanas y las uñas siguen perfectas. El servicio es muy profesional y el espacio es hermoso.
+        </p>
+        <div class="resena-fecha">Lima, Perú · 2026</div>
+      </div>
+
+      <div class="resena-card reveal reveal-delay-3">
+        <div class="resena-author">
+          <div class="author-photo-placeholder"><span>F</span></div>
+          <div class="author-info">
+            <div class="author-name">Clienta Nahia</div>
+            <div class="author-service">Builder Gel</div>
+          </div>
+        </div>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="resena-text">
+          Vine con las uñas muy dañadas y salí con unas uñas completamente restauradas. El cuidado con el que trabajan es excepcional. 100% recomendado.
+        </p>
+        <div class="resena-fecha">Lima, Perú · 2026</div>
+      </div>
+
+      <div class="resena-card reveal reveal-delay-3">
+        <div class="resena-author">
+          <div class="author-photo-placeholder"><span>G</span></div>
+          <div class="author-info">
+            <div class="author-name">Clienta Nahia</div>
+            <div class="author-service">Manicura Rusa</div>
+          </div>
+        </div>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="resena-text">
+          La diferencia con una manicura convencional es abismal. La limpieza de cutícula con el torno es otro nivel. Mi experiencia en Nahia fue simplemente perfecta.
+        </p>
+        <div class="resena-fecha">Lima, Perú · 2026</div>
+      </div>
+
+      <div class="resena-card reveal reveal-delay-4">
+        <div class="resena-author">
+          <div class="author-photo-placeholder"><span>H</span></div>
+          <div class="author-info">
+            <div class="author-name">Clienta Nahia</div>
+            <div class="author-service">Pedicura Rusa</div>
+          </div>
+        </div>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="resena-text">
+          La pedicura rusa es algo que tenía mucho tiempo queriendo probar. Superó completamente mis expectativas. El resultado es increíblemente limpio y prolijo.
+        </p>
+        <div class="resena-fecha">Lima, Perú · 2026</div>
+      </div>
+
+      <div class="resena-card reveal reveal-delay-4">
+        <div class="resena-author">
+          <div class="author-photo-placeholder"><span>I</span></div>
+          <div class="author-info">
+            <div class="author-name">Clienta Nahia</div>
+            <div class="author-service">Diseño · Efecto</div>
+          </div>
+        </div>
+        <div class="stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="resena-text">
+          El efecto que me hicieron quedó espectacular. Mucha gente me preguntó dónde me hice las uñas. Sin duda el mejor studio de Lima para técnica rusa.
+        </p>
+        <div class="resena-fecha">Lima, Perú · 2026</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ─── QUOTE ─── -->
+  <div class="quote-divider">
+    <p class="quote-text reveal">
+      "La verdadera elegancia está en los detalles que pocas personas son capaces de notar."
+    </p>
+    <p class="quote-attr reveal reveal-delay-1">— Nahia</p>
+  </div>
+
+  <!-- ─── CTA ─── -->
+  <section class="cta-section">
+    <div class="eyebrow reveal" style="justify-content:center;"><span>Reservas</span></div>
+    <h2 class="reveal reveal-delay-1">
+      Sé la próxima en<br><em style="font-style:italic;color:var(--gold-light)">contarlo.</em>
+    </h2>
+    <p class="reveal reveal-delay-2">
+      Agenda tu cita y vive la experiencia que nuestras clientas no paran de recomendar.
+    </p>
+    <div class="buttons reveal reveal-delay-3">
+      <a href="#" class="btn-primary">Reservar por WhatsApp</a>
+      <a href="servicios.html" class="btn-outline">Ver servicios</a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">NAHIA <em>·</em> NAILS</div>
+      <p class="copy">© 2026 Nahia Nails Studio. Todos los derechos reservados.</p>
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    function spawnRing(x, y) {
+      const ring = document.createElement('div');
+      ring.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:12px;height:12px;border:1px solid rgba(201,168,76,0.9);border-radius:50%;transform:translate(-50%,-50%) scale(1);pointer-events:none;z-index:9999;transition:transform 0.55s cubic-bezier(0.16,1,0.3,1),opacity 0.55s ease;`;
+      document.body.appendChild(ring);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        ring.style.transform = 'translate(-50%,-50%) scale(5)';
+        ring.style.opacity = '0';
+      }));
+      setTimeout(() => ring.remove(), 600);
+    }
+    document.addEventListener('click', e => spawnRing(e.clientX, e.clientY));
+    document.addEventListener('touchstart', e => { spawnRing(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

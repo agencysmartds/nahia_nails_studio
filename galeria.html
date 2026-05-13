@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería — Nahia Nails Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8cc85;
+      --dark: #030303;
+      --dark-2: #0a0a0a;
+      --dark-3: #111111;
+      --white: #f7f4ef;
+      --gray: #9a9690;
+      --gray-light: #c8c5c0;
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    .cursor {
+      width: 8px; height: 8px;
+      background: var(--gold); border-radius: 50%;
+      position: fixed; top: -100px; left: -100px;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ─── REVEAL ─── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ─── NAV ─── */
+    nav {
+      width: 100%; position: fixed; top: 0; left: 0;
+      z-index: 9000; padding: 28px 7%;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.5s ease;
+    }
+    nav.scrolled {
+      background: rgba(3,3,3,0.92);
+      backdrop-filter: blur(18px); padding: 18px 7%;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .logo {
+      font-family: var(--serif); font-size: 28px; letter-spacing: 5px;
+      font-weight: 400; color: var(--white); text-decoration: none;
+    }
+    .logo em { font-style: normal; color: var(--gold); }
+    nav ul { display: flex; gap: 44px; list-style: none; }
+    nav a {
+      text-decoration: none; color: var(--gray-light);
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      transition: color 0.3s; font-weight: 400;
+    }
+    nav a:hover, nav a.active { color: var(--gold); }
+    .nav-cta {
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important; padding: 10px 22px !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--dark) !important; }
+
+    /* ─── HEADER ─── */
+    .gallery-header {
+      padding: 160px 7% 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .eyebrow {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+    }
+    .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+    .eyebrow span { font-size: 10px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; }
+
+    .gallery-header h1 {
+      font-family: var(--serif);
+      font-size: clamp(52px, 5.5vw, 82px);
+      font-weight: 400; line-height: 0.95;
+    }
+    .gallery-header h1 em { font-style: italic; color: var(--gold-light); }
+
+    .gallery-header-right {
+      text-align: right;
+    }
+
+    .gallery-header-right p {
+      color: var(--gray); font-size: 13px; line-height: 1.8;
+      font-weight: 300; max-width: 320px;
+    }
+
+    /* ─── FILTROS ─── */
+    .filters-bar {
+      padding: 40px 7%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      position: sticky;
+      top: 70px;
+      z-index: 100;
+      background: rgba(3,3,3,0.95);
+      backdrop-filter: blur(16px);
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--gray-light);
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      cursor: none;
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover {
+      border-color: rgba(201,168,76,0.4);
+      color: var(--gold);
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .filter-count {
+      margin-left: auto;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gray);
+      text-transform: uppercase;
+    }
+
+    /* ─── GALLERY GRID ─── */
+    .gallery-wrap {
+      padding: 50px 7% 140px;
+    }
+
+    .gallery-grid {
+      columns: 3;
+      column-gap: 8px;
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 8px;
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.7s cubic-bezier(0.16,1,0.3,1), filter 0.5s ease;
+      filter: brightness(0.88);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+      filter: brightness(0.6);
+    }
+
+    /* Overlay on hover */
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-overlay-tag {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .gallery-overlay-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--white);
+    }
+
+    /* Placeholder cuando no hay imagen */
+    .gallery-item-placeholder {
+      background: var(--dark-3);
+      border: 1px solid rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .gallery-item-placeholder:hover {
+      border-color: rgba(201,168,76,0.2);
+      background: rgba(201,168,76,0.02);
+    }
+
+    .placeholder-icon {
+      font-family: var(--serif);
+      font-size: 32px;
+      color: rgba(201,168,76,0.15);
+      font-style: italic;
+    }
+
+    .placeholder-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.12);
+      text-transform: uppercase;
+    }
+
+    /* ─── HIDE/SHOW por filtro ─── */
+    .gallery-item.hidden {
+      display: none;
+    }
+
+    /* ─── EMPTY STATE ─── */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 80px 0;
+      color: var(--gray);
+    }
+
+    .empty-state.visible { display: block; }
+
+    .empty-state p {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-style: italic;
+      color: rgba(255,255,255,0.15);
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--dark-3); text-align: center; padding: 130px 7%;
+      position: relative;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 400px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .cta-section h2 {
+      font-family: var(--serif);
+      font-size: clamp(40px, 4.2vw, 64px);
+      font-weight: 400; margin-bottom: 20px; line-height: 1.05;
+    }
+    .cta-section p {
+      color: var(--gray); font-size: 14px; line-height: 1.9;
+      max-width: 420px; margin: 0 auto 44px; font-weight: 300;
+    }
+    .buttons { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--dark); padding: 16px 36px;
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none; font-weight: 500; transition: all 0.35s ease;
+      font-family: var(--sans);
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--white); padding: 16px 36px;
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      text-decoration: none; font-weight: 400;
+      border: 1px solid rgba(255,255,255,0.2); transition: all 0.35s ease;
+      font-family: var(--sans);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ─── FOOTER ─── */
+    footer { padding: 56px 7%; border-top: 1px solid rgba(255,255,255,0.05); }
+    .footer-inner {
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo {
+      font-family: var(--serif); font-size: 24px;
+      letter-spacing: 4px; color: var(--white); font-weight: 400;
+    }
+    .footer-logo em { font-style: normal; color: var(--gold); }
+    footer p.copy { color: var(--gray); font-size: 12px; }
+    .socials { display: flex; gap: 28px; }
+    .socials a {
+      color: var(--gray); text-decoration: none; font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s;
+    }
+    .socials a:hover { color: var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width: 1000px) {
+      .gallery-grid { columns: 2; }
+      .gallery-header { flex-direction: column; align-items: flex-start; }
+      .gallery-header-right { text-align: left; }
+    }
+
+    @media(max-width: 768px) {
+      nav ul { display: none; }
+      .gallery-grid { columns: 2; column-gap: 6px; }
+      .gallery-item { margin-bottom: 6px; }
+      .filters-bar { gap: 6px; flex-wrap: wrap; top: 0; }
+      .filter-count { display: none; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .buttons { flex-direction: column; align-items: center; }
+    }
+
+    @media(max-width: 500px) {
+      .gallery-grid { columns: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor" id="cursor"></div>
+
+  <!-- ─── NAV ─── -->
+  <nav id="mainNav">
+    <a href="index.html" class="logo">NAHIA <em>·</em> NAILS</a>
+    <ul>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="servicios.html">Servicios</a></li>
+      <li><a href="galeria.html" class="active">Galería</a></li>
+      <li><a href="academia.html">Academia</a></li>
+      <li><a href="resenas.html">Reseñas</a></li>
+      <li><a href="index.html#contact" class="nav-cta">Reservar</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HEADER ─── -->
+  <div class="gallery-header">
+    <div>
+      <div class="eyebrow reveal"><span>Galería</span></div>
+      <h1 class="reveal reveal-delay-1">
+        Trabajos y<br><em>detalles.</em>
+      </h1>
+    </div>
+    <div class="gallery-header-right reveal reveal-delay-2">
+      <p>Cada trabajo refleja la precisión y el estándar de la técnica rusa aplicada en Nahia Nails Studio.</p>
+    </div>
+  </div>
+
+  <!-- ─── FILTROS ─── -->
+  <div class="filters-bar">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="manicure">Manicure</button>
+    <button class="filter-btn" data-filter="pedicura">Pedicura</button>
+    <button class="filter-btn" data-filter="disenos">Diseños</button>
+    <span class="filter-count" id="filterCount">— fotos</span>
+  </div>
+
+  <!-- ─── GRID ─── -->
+  <div class="gallery-wrap">
+    <div class="gallery-grid" id="galleryGrid">
+
+      <!-- MANICURE -->
+      <div class="gallery-item reveal" data-cat="manicure">
+        <div class="gallery-item-placeholder" style="height:320px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Manicure · foto 1</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Manicure</div>
+          <div class="gallery-overlay-name">Rubber Base</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-1" data-cat="manicure">
+        <div class="gallery-item-placeholder" style="height:440px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Manicure · foto 2</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Manicure</div>
+          <div class="gallery-overlay-name">Cat Eye</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-2" data-cat="disenos">
+        <div class="gallery-item-placeholder" style="height:380px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Diseños · foto 1</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Diseños</div>
+          <div class="gallery-overlay-name">Arte Premium</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="pedicura">
+        <div class="gallery-item-placeholder" style="height:360px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Pedicura · foto 1</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Pedicura</div>
+          <div class="gallery-overlay-name">Pedicura Rusa</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-1" data-cat="manicure">
+        <div class="gallery-item-placeholder" style="height:300px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Manicure · foto 3</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Manicure</div>
+          <div class="gallery-overlay-name">French</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-2" data-cat="disenos">
+        <div class="gallery-item-placeholder" style="height:420px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Diseños · foto 2</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Diseños</div>
+          <div class="gallery-overlay-name">Efecto</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="manicure">
+        <div class="gallery-item-placeholder" style="height:460px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Manicure · foto 4</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Manicure</div>
+          <div class="gallery-overlay-name">Color Natural</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-1" data-cat="pedicura">
+        <div class="gallery-item-placeholder" style="height:340px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Pedicura · foto 2</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Pedicura</div>
+          <div class="gallery-overlay-name">Pedicura Rusa</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-2" data-cat="disenos">
+        <div class="gallery-item-placeholder" style="height:400px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Diseños · foto 3</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Diseños</div>
+          <div class="gallery-overlay-name">Arte Premium</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal" data-cat="manicure">
+        <div class="gallery-item-placeholder" style="height:350px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Manicure · foto 5</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Manicure</div>
+          <div class="gallery-overlay-name">Rubber Base</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-1" data-cat="pedicura">
+        <div class="gallery-item-placeholder" style="height:390px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Pedicura · foto 3</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Pedicura</div>
+          <div class="gallery-overlay-name">Pedicura Rusa</div>
+        </div>
+      </div>
+
+      <div class="gallery-item reveal reveal-delay-2" data-cat="disenos">
+        <div class="gallery-item-placeholder" style="height:430px;">
+          <span class="placeholder-icon">N</span>
+          <span class="placeholder-label">Diseños · foto 4</span>
+        </div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-tag">Diseños</div>
+          <div class="gallery-overlay-name">Diseño Premium</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      <p>No hay fotos en esta categoría aún.</p>
+    </div>
+  </div>
+
+  <!-- ─── CTA ─── -->
+  <section class="cta-section">
+    <div class="eyebrow reveal" style="justify-content:center;"><span>Reservas</span></div>
+    <h2 class="reveal reveal-delay-1">
+      ¿Te gustó lo que<br><em style="font-style:italic;color:var(--gold-light)">viste?</em>
+    </h2>
+    <p class="reveal reveal-delay-2">Agenda tu cita y te hacemos el trabajo que siempre quisiste.</p>
+    <div class="buttons reveal reveal-delay-3">
+      <a href="#" class="btn-primary">Reservar por WhatsApp</a>
+      <a href="servicios.html" class="btn-outline">Ver servicios</a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">NAHIA <em>·</em> NAILS</div>
+      <p class="copy">© 2026 Nahia Nails Studio. Todos los derechos reservados.</p>
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // Ripple
+    function spawnRing(x, y) {
+      const ring = document.createElement('div');
+      ring.style.cssText = `
+        position:fixed; left:${x}px; top:${y}px;
+        width:12px; height:12px;
+        border:1px solid rgba(201,168,76,0.9); border-radius:50%;
+        transform:translate(-50%,-50%) scale(1); pointer-events:none;
+        z-index:9999; transition:transform 0.55s cubic-bezier(0.16,1,0.3,1), opacity 0.55s ease;
+      `;
+      document.body.appendChild(ring);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        ring.style.transform = 'translate(-50%,-50%) scale(5)';
+        ring.style.opacity = '0';
+      }));
+      setTimeout(() => ring.remove(), 600);
+    }
+    document.addEventListener('click', e => spawnRing(e.clientX, e.clientY));
+    document.addEventListener('touchstart', e => {
+      spawnRing(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    // Nav scroll
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Filtros
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.gallery-item');
+    const countEl = document.getElementById('filterCount');
+    const emptyState = document.getElementById('emptyState');
+
+    function updateCount(filter) {
+      const visible = filter === 'all'
+        ? items.length
+        : [...items].filter(i => i.dataset.cat === filter).length;
+      countEl.textContent = `${visible} foto${visible !== 1 ? 's' : ''}`;
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        let visibleCount = 0;
+
+        items.forEach(item => {
+          const match = filter === 'all' || item.dataset.cat === filter;
+          if (match) {
+            item.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        emptyState.classList.toggle('visible', visibleCount === 0);
+        updateCount(filter);
+      });
+    });
+
+    // Count inicial
+    updateCount('all');
+  </script>
+
+</body>
+</html>

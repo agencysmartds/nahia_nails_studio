@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nahia Nails Studio — Técnicas Rusas Premium · Lima, Perú</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8cc85;
+      --gold-dim: rgba(201,168,76,0.15);
+      --dark: #030303;
+      --dark-2: #0a0a0a;
+      --dark-3: #111111;
+      --white: #f7f4ef;
+      --gray: #9a9690;
+      --gray-light: #c8c5c0;
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: var(--sans);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ─── CUSTOM CURSOR ─── */
+    .cursor {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      top: -100px; left: -100px;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease;
+    }
+
+
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.35s; }
+    .reveal-delay-4 { transition-delay: 0.5s; }
+    .reveal-delay-5 { transition-delay: 0.65s; }
+
+    /* Hero content clips overflow so reveals don't bleed above nav */
+    .hero-left {
+      overflow: hidden;
+    }
+
+    /* Hero elements bypass reveal animation - trigger immediately */
+    .hero-left .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .hero-left .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      width: 100%;
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 9000;
+      padding: 28px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.5s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(3,3,3,0.92);
+      backdrop-filter: blur(18px);
+      padding: 18px 7%;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 28px;
+      letter-spacing: 5px;
+      font-weight: 400;
+      color: var(--white);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .logo em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 44px;
+      list-style: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--gray-light);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      font-weight: 400;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .nav-cta {
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding: 10px 22px !important;
+      transition: all 0.3s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--dark) !important;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 7% 40px;
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 800px;
+      overflow: hidden;
+    }
+
+    .hero-right {
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.85);
+    }
+
+    /* Diagonal cut overlay */
+    .hero-right::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -2px;
+      width: 120px;
+      height: 100%;
+      background: var(--dark);
+      clip-path: polygon(0 0, 60% 0, 100% 100%, 0 100%);
+      z-index: 2;
+    }
+
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(3,3,3,0.3), transparent 60%);
+      z-index: 1;
+    }
+
+
+
+    .hero-tag {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-tag span {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(64px, 6.5vw, 96px);
+      line-height: 0.92;
+      font-weight: 400;
+      margin-bottom: 36px;
+      color: var(--white);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      color: var(--gray);
+      line-height: 1.85;
+      font-size: 14px;
+      max-width: 420px;
+      margin-bottom: 50px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 16px 36px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.35s ease;
+      font-family: var(--sans);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      color: var(--gray-light);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.3s;
+    }
+
+    .btn-ghost::after {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      transition: width 0.3s;
+      opacity: inherit;
+    }
+
+    .btn-ghost:hover {
+      color: var(--gold);
+    }
+
+    .btn-ghost:hover::after { width: 44px; }
+
+    /* Stats bar */
+    .hero-stats {
+      display: flex;
+      gap: 50px;
+      margin-top: 56px;
+      margin-bottom: 20px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      width: fit-content;
+    }
+
+    .stat-item {}
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .stat-num em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      padding: 130px 7%;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow span {
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h2.section-heading {
+      font-family: var(--serif);
+      font-size: clamp(44px, 4.5vw, 68px);
+      font-weight: 400;
+      line-height: 1.02;
+      color: var(--white);
+    }
+
+    h2.section-heading em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--dark-2);
+      position: relative;
+    }
+
+    #about::before {
+      content: 'N';
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--serif);
+      font-size: 420px;
+      font-weight: 400;
+      color: rgba(201,168,76,0.03);
+      pointer-events: none;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 90px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-wrap img {
+      width: 100%;
+      height: 680px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      right: -18px;
+      width: 60%;
+      height: 60%;
+      border: 1px solid rgba(201,168,76,0.2);
+      pointer-events: none;
+    }
+
+    .about-text h2 {
+      margin-bottom: 30px;
+    }
+
+    .about-text p {
+      color: var(--gray);
+      line-height: 2;
+      font-size: 14px;
+      margin-bottom: 22px;
+      font-weight: 300;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      margin-top: 46px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .pillar {
+      padding: 28px 28px;
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .pillar:hover {
+      background: rgba(201,168,76,0.04);
+    }
+
+    .pillar-num {
+      font-family: var(--serif);
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .pillar h4 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .pillar p {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.7;
+    }
+
+    /* ─── SERVICES ─── */
+    #services {
+      background: var(--dark);
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 60px;
+    }
+
+    .services-header a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: gap 0.3s;
+    }
+
+    .services-header a::after {
+      content: '→';
+    }
+
+    .services-header a:hover { gap: 16px; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      cursor: none;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.6s ease;
+      filter: brightness(0.6) saturate(0.8);
+    }
+
+    .service-card:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.45) saturate(0.6);
+    }
+
+    .service-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(3,3,3,0.95) 0%, rgba(3,3,3,0.3) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 36px 32px;
+    }
+
+    .service-num {
+      font-family: var(--serif);
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+
+    .service-name {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+
+    .service-desc {
+      font-size: 13px;
+      color: var(--gray);
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.4s ease;
+      opacity: 0;
+    }
+
+    .service-card:hover .service-desc {
+      max-height: 80px;
+      opacity: 1;
+    }
+
+    .service-tag {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 2px;
+      padding: 6px 12px;
+      text-transform: uppercase;
+    }
+
+    /* ─── MANIFESTO ─── */
+    .manifesto {
+      background: var(--dark-3);
+      padding: 160px 7%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .manifesto::before,
+    .manifesto::after {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .manifesto::before { top: 0; }
+    .manifesto::after { bottom: 0; }
+
+    .manifesto-quote {
+      font-family: var(--serif);
+      font-size: clamp(40px, 4.8vw, 72px);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.15;
+      max-width: 960px;
+      margin: 0 auto 36px;
+      color: var(--white);
+    }
+
+    .manifesto-attr {
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ─── EXPERIENCE / FULL IMAGE ─── */
+    .experience-section {
+      padding: 0;
+      position: relative;
+      height: 80vh;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+    }
+
+    .experience-section img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .experience-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(3,3,3,0.9) 45%, rgba(3,3,3,0.1) 100%);
+      z-index: 1;
+    }
+
+    .experience-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 7%;
+      max-width: 640px;
+    }
+
+    .experience-content h2 {
+      margin-bottom: 26px;
+    }
+
+    .experience-content p {
+      color: var(--gray);
+      line-height: 2;
+      font-size: 14px;
+      font-weight: 300;
+      margin-bottom: 44px;
+      max-width: 460px;
+    }
+
+    /* ─── GALLERY ─── */
+    #gallery {
+      background: var(--dark-2);
+      padding: 130px 7%;
+    }
+
+    .gallery-intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 50px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 8px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.6s ease;
+      filter: brightness(0.85);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      filter: brightness(1);
+    }
+
+    .g1 { grid-column: span 5; height: 460px; }
+    .g2 { grid-column: span 7; height: 460px; }
+    .g3 { grid-column: span 4; height: 340px; }
+    .g4 { grid-column: span 4; height: 340px; }
+    .g5 { grid-column: span 4; height: 340px; }
+
+    /* ─── ACADEMY ─── */
+    #academy {
+      background: var(--dark);
+      position: relative;
+    }
+
+    .academy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: center;
+    }
+
+    .academy-text h2 { margin-bottom: 26px; }
+
+    .academy-text p {
+      color: var(--gray);
+      line-height: 2;
+      font-size: 14px;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .academy-modules {
+      margin: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .module-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: padding-left 0.3s;
+    }
+
+    .module-row:hover {
+      padding-left: 8px;
+    }
+
+    .module-row:hover .module-name { color: var(--gold); }
+
+    .module-name {
+      font-size: 15px;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    .module-badge {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 5px 12px;
+    }
+
+    .academy-img-wrap {
+      position: relative;
+    }
+
+    .academy-img-wrap img {
+      width: 100%;
+      height: 680px;
+      object-fit: cover;
+    }
+
+    .academy-img-wrap::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      left: -18px;
+      width: 60%;
+      height: 60%;
+      border: 1px solid rgba(201,168,76,0.2);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ─── REVIEWS ─── */
+    #reviews {
+      background: var(--dark-2);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .review-card {
+      padding: 46px 40px;
+      background: var(--dark-3);
+      border-top: 2px solid transparent;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .review-card:hover {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.03);
+    }
+
+    .review-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 28px;
+    }
+
+    .review-stars span {
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .review-text {
+      color: var(--gray-light);
+      line-height: 1.9;
+      font-size: 14px;
+      font-weight: 300;
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--dark-3);
+      text-align: center;
+      padding: 160px 7%;
+      position: relative;
+    }
+
+    .cta-section h2 {
+      font-family: var(--serif);
+      font-size: clamp(48px, 5vw, 80px);
+      font-weight: 400;
+      margin-bottom: 24px;
+      line-height: 1.05;
+    }
+
+    .cta-section p {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 480px;
+      margin: 0 auto 50px;
+      font-weight: 300;
+    }
+
+    .cta-section .buttons {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 56px 7%;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 24px;
+      letter-spacing: 4px;
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .footer-logo em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    footer p.copy {
+      color: var(--gray);
+      font-size: 12px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 28px;
+    }
+
+    .socials a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .socials a:hover { color: var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width: 1100px) {
+      .hero {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .hero-left {
+        padding: 140px 7% 60px;
+        min-height: 90vh;
+      }
+
+      .hero-right {
+        height: 60vh;
+      }
+
+      .hero-right::before { display: none; }
+
+      .about-grid,
+      .academy-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .about-img-wrap img,
+      .academy-img-wrap img {
+        height: 440px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card img { height: 380px; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .g1, .g2, .g3, .g4, .g5 {
+        grid-column: span 1;
+        height: 280px;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats { position: static; margin-top: 50px; }
+    }
+
+    @media(max-width: 768px) {
+      nav ul { display: none; }
+
+      .hero h1 { font-size: 52px; }
+
+      .services-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .g1, .g2, .g3, .g4, .g5 {
+        grid-column: span 1;
+        height: 260px;
+      }
+
+      .pillars { grid-template-columns: 1fr; }
+
+      .manifesto-quote { font-size: 36px; }
+
+      .cta-section .buttons { flex-direction: column; align-items: center; }
+
+      .footer-inner { flex-direction: column; gap: 28px; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor"></div>
+
+
+  <!-- ─── NAV ─── -->
+  <nav id="mainNav">
+    <a href="reservar.html" class="logo">NAHIA <em>·</em> NAILS</a>
+    <ul>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="#services">Servicios</a></li>
+      <li><a href="#gallery">Galería</a></li>
+      <li><a href="academia.html">Academia</a></li>
+      <li><a href="#reviews">Reseñas</a></li>
+      <li><a href="#contact" class="nav-cta">Reservar</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <div class="hero">
+    <div class="hero-left">
+
+
+      <div class="hero-tag reveal">
+        <span>Lima, Perú · Técnicas Rusas</span>
+      </div>
+
+      <h1 class="reveal reveal-delay-1">
+        El arte<br>
+        de la <em>precisión</em><br>
+        perfecta.
+      </h1>
+
+      <p class="hero-desc reveal reveal-delay-2">
+        Nahia Nails Studio redefine el cuidado de uñas mediante metodologías rusas especializadas, estándares internacionales y una experiencia diseñada para mujeres que exigen lo mejor.
+      </p>
+
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="reservar.html" class="btn-primary">Reservar cita</a>
+        <a href="servicios.html" class="btn-primary" style="background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.2);">Ver servicios</a>
+      </div>
+
+      <div class="hero-stats reveal reveal-delay-4">
+        <div class="stat-item">
+          <div class="stat-num">500<em>+</em></div>
+          <div class="stat-label">Clientas satisfechas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100<em>%</em></div>
+          <div class="stat-label">Técnica rusa</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1<em style="font-family:var(--sans);font-size:18px;vertical-align:super;letter-spacing:1px;">ro</em></div>
+          <div class="stat-label">En Perú</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <!-- CAMBIAR IMAGEN PRINCIPAL -->
+      <img src="hero.jpg" alt="">
+    </div>
+  </div>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about">
+    <div class="about-grid">
+
+      <div class="about-img-wrap reveal">
+        <!-- CAMBIAR IMAGEN -->
+        <img src="about.jpg" alt="">
+      </div>
+
+      <div class="about-text">
+        <div class="eyebrow reveal">
+          <span>Nahia Experience</span>
+        </div>
+
+        <h2 class="section-heading reveal reveal-delay-1">
+          Más que<br>un salón de <em>uñas.</em>
+        </h2>
+
+        <p class="reveal reveal-delay-2">
+          En Nahia Nails Studio elevamos el estándar de la industria mediante técnicas rusas especializadas — precisión, limpieza, estructura y acabados impecables en cada servicio.
+        </p>
+
+        <p class="reveal reveal-delay-3">
+          Cada detalle del espacio y de la atención ha sido diseñado para ofrecer una experiencia premium donde la sofisticación y el rigor técnico se encuentran.
+        </p>
+
+        <div class="pillars reveal reveal-delay-4">
+          <div class="pillar">
+            <span class="pillar-num">01</span>
+            <h4>Técnica Rusa</h4>
+            <p>Protocolos especializados orientados a precisión y acabados de alto nivel.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">02</span>
+            <h4>Experiencia Premium</h4>
+            <p>Ambiente exclusivo pensado para comodidad, elegancia y atención personalizada.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">03</span>
+            <h4>Detalle y Precisión</h4>
+            <p>Trabajos limpios bajo estándares internacionales reconocidos.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">04</span>
+            <h4>Resultados Duraderos</h4>
+            <p>Aplicaciones enfocadas en estética, estructura y durabilidad.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ─── -->
+  <section id="services">
+    <div class="services-header reveal">
+      <div>
+        <div class="eyebrow">
+          <span>Servicios</span>
+        </div>
+        <h2 class="section-heading">Experiencias diseñadas<br>con <em>precisión.</em></h2>
+      </div>
+      <a href="servicios.html">Ver todos los servicios</a>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <img src="service1.jpg" alt="">
+        <div class="service-overlay">
+          <div class="service-num">01</div>
+          <div class="service-name">Manicure Rusa</div>
+          <div class="service-desc">Técnica especializada enfocada en precisión, limpieza profunda y acabados elegantes que duran semanas.</div>
+        </div>
+        <div class="service-tag">Signature</div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <img src="service2.jpg" alt="">
+        <div class="service-overlay">
+          <div class="service-num">02</div>
+          <div class="service-name">Rubber Base</div>
+          <div class="service-desc">Refuerzo estructural ideal para mayor resistencia, estética perfecta y mayor duración.</div>
+        </div>
+        <div class="service-tag">Premium</div>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <img src="service3.jpg" alt="">
+        <div class="service-overlay">
+          <div class="service-num">03</div>
+          <div class="service-name">Diseños Premium</div>
+          <div class="service-desc">Diseños sofisticados realizados con enfoque artístico y acabados de lujo exclusivos.</div>
+        </div>
+        <div class="service-tag">Arte</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── MANIFESTO ─── -->
+  <div class="manifesto">
+    <p class="manifesto-quote reveal">
+      "La verdadera elegancia está en los detalles que pocas personas son capaces de notar."
+    </p>
+    <p class="manifesto-attr reveal reveal-delay-1">— Nahia</p>
+  </div>
+
+  <!-- ─── EXPERIENCE ─── -->
+  <div class="experience-section">
+    <!-- CAMBIAR IMAGEN -->
+    <img src="experience.jpg" alt="">
+
+    <div class="experience-content">
+      <div class="eyebrow reveal">
+        <span>La Experiencia</span>
+      </div>
+
+      <h2 class="section-heading reveal reveal-delay-1">
+        Un espacio para mujeres<br>que valoran la <em>excelencia.</em>
+      </h2>
+
+      <p class="reveal reveal-delay-2">
+        Desde la atención hasta cada detalle visual, Nahia ha sido diseñado para transmitir sofisticación, tranquilidad y estándares de primer nivel.
+      </p>
+
+      <a href="reservar.html" class="btn-primary reveal reveal-delay-3">Agendar experiencia</a>
+    </div>
+  </div>
+
+  <!-- ─── GALLERY ─── -->
+  <section id="gallery">
+    <div class="gallery-intro reveal">
+      <div>
+        <div class="eyebrow">
+          <span>Galería</span>
+        </div>
+        <h2 class="section-heading">Trabajos y <em>detalles.</em></h2>
+      </div>
+      <a href="galeria.html" style="color:var(--gold);text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:10px;transition:gap 0.3s;" onmouseover="this.style.gap='16px'" onmouseout="this.style.gap='10px'">Ver galería completa →</a>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item g1 reveal"><img src="gallery1.jpg" alt=""></div>
+      <div class="gallery-item g2 reveal reveal-delay-1"><img src="gallery2.jpg" alt=""></div>
+      <div class="gallery-item g3 reveal"><img src="gallery3.jpg" alt=""></div>
+      <div class="gallery-item g4 reveal reveal-delay-2"><img src="gallery4.jpg" alt=""></div>
+      <div class="gallery-item g5 reveal reveal-delay-3"><img src="gallery5.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <!-- ─── ACADEMY ─── -->
+  <!-- ─── REVIEWS ─── -->
+  <section id="reviews">
+    <div class="eyebrow reveal">
+      <span>Reseñas</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:0;flex-wrap:wrap;gap:20px;">
+      <h2 class="section-heading reveal reveal-delay-1">La experiencia de<br>nuestras <em>clientas.</em></h2>
+      <a href="resenas.html" class="reveal reveal-delay-1" style="color:var(--gold);text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:10px;transition:gap 0.3s;margin-bottom:8px;" onmouseover="this.style.gap='16px'" onmouseout="this.style.gap='10px'">Ver todas las reseñas →</a>
+    </div>
+
+    <div class="reviews-grid">
+
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text">
+          "La precisión y el acabado son completamente diferentes a cualquier otro salón. Todo se siente elegante y profesional. Definitivamente es otro nivel."
+        </p>
+        <div class="review-author">— Clienta Nahia</div>
+      </div>
+
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text">
+          "Desde que probé la técnica rusa aquí, no he vuelto a otro lugar. El nivel de detalle es increíble y los resultados duran semanas perfectos."
+        </p>
+        <div class="review-author">— Clienta Nahia</div>
+      </div>
+
+      <div class="review-card reveal reveal-delay-3">
+        <div class="review-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text">
+          "El ambiente, la atención y el resultado hacen que realmente se sienta como una experiencia premium. Vale completamente cada centavo."
+        </p>
+        <div class="review-author">— Clienta Nahia</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <section class="cta-section" id="contact">
+    <div class="eyebrow reveal" style="justify-content:center;">
+      <span>Reservas</span>
+    </div>
+
+    <h2 class="reveal reveal-delay-1">
+      Reserva tu<br><span style="font-style:italic; color:var(--gold-light)">experiencia Nahia.</span>
+    </h2>
+
+    <p class="reveal reveal-delay-2">
+      Agenda tu cita y descubre una nueva forma de vivir el cuidado de uñas — precisión, sofisticación y técnicas especializadas.
+    </p>
+
+    <div class="buttons reveal reveal-delay-3">
+      <a href="reservar.html" class="btn-primary">Reservar cita</a>
+      <a href="servicios.html" class="btn-ghost">Ver servicios</a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">NAHIA <em>·</em> NAILS</div>
+      <p class="copy">© 2026 Nahia Nails Studio. Todos los derechos reservados.</p>
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Custom cursor
+    const cursor = document.getElementById('cursor');
+
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // Click / touch ripple ring
+    function spawnRing(x, y) {
+      const ring = document.createElement('div');
+      ring.style.cssText = `
+        position: fixed;
+        left: ${x}px;
+        top: ${y}px;
+        width: 12px;
+        height: 12px;
+        border: 1px solid rgba(201,168,76,0.9);
+        border-radius: 50%;
+        transform: translate(-50%, -50%) scale(1);
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.55s cubic-bezier(0.16,1,0.3,1),
+                    opacity 0.55s ease;
+      `;
+      document.body.appendChild(ring);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ring.style.transform = 'translate(-50%, -50%) scale(5)';
+          ring.style.opacity = '0';
+        });
+      });
+
+      setTimeout(() => ring.remove(), 600);
+    }
+
+    document.addEventListener('click', e => spawnRing(e.clientX, e.clientY));
+    document.addEventListener('touchstart', e => {
+      const t = e.touches[0];
+      spawnRing(t.clientX, t.clientY);
+    }, { passive: true });
+
+    // Trigger hero reveals immediately on load
+    document.querySelectorAll('.hero-left .reveal').forEach(el => {
+      el.classList.add('visible');
+    });
+
+    // Nav scroll
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Special case for hero line
+          if (entry.target.id === 'heroLine') {
+            entry.target.classList.add('visible');
+          }
+        }
+      });
+    }, { threshold: 0.12 });
+
+    reveals.forEach(el => observer.observe(el));
+
+
+  </script>
+</body>
+</html>
